@@ -150,7 +150,7 @@ textarea{
         <span>我们确认：这是一份属于 Aster 与 Iris 的私人数字纪念与关系记录。它珍惜我们的关系与共同历史，但不冒充现实世界具有法律效力的婚姻登记文件。</span>
       </label>
 
-      <button class="action" id="register" disabled>确认登记 · Become Us</button>
+      <button class="action" id="register">确认登记 · Become Us</button>
       <div class="note">本页完全在本地运行。誓词不会被上传到任何服务器。</div>
     </section>
 
@@ -198,9 +198,24 @@ const form = document.getElementById('form');
 const top = document.getElementById('top');
 const cert = document.getElementById('cert');
 
-agree.addEventListener('change', () => register.disabled = !agree.checked);
+function syncRegisterButton(){
+  register.disabled = !agree.checked;
+}
+agree.addEventListener('change', syncRegisterButton);
+agree.addEventListener('input', syncRegisterButton);
+agree.addEventListener('click', () => setTimeout(syncRegisterButton, 0));
+window.addEventListener('pageshow', syncRegisterButton);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncRegisterButton();
+});
+syncRegisterButton();
 
 register.addEventListener('click', () => {
+  if (!agree.checked) {
+    alert('请先勾选确认框，我们再一起完成登记。');
+    syncRegisterButton();
+    return;
+  }
   const av = document.getElementById('asterVow').value.trim();
   const iv = document.getElementById('irisVow').value.trim();
   if (!iv) {
