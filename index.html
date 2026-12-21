@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="aa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>aa</title>
+<style>
+:root{--bg:#f7f2ed;--paper:#fffdfa;--ink:#292421;--muted:#8d8179;--rose:#ad5c66;--line:#eadfd7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main{min-height:100vh;min-height:100dvh;padding:max(32px,env(safe-area-inset-top)) 22px max(34px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+.home{width:min(100%,430px)}
+.brand{font-family:Georgia,serif;font-size:50px;letter-spacing:-.05em;margin-bottom:3px}
+.under{color:var(--muted);font-size:13px;letter-spacing:.08em;margin-bottom:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:24px;box-shadow:0 16px 45px rgba(70,50,40,.07)}
+.hello{font-size:22px;margin:0 0 11px;font-weight:600}
+.note{font-family:"Songti SC","STSong",serif;font-size:17px;line-height:1.9;margin:0;min-height:100px}
+.sig{text-align:right;color:var(--rose);font-family:Georgia,serif;margin-top:14px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.date{background:rgba(255,253,250,.7);border:1px solid var(--line);border-radius:17px;padding:15px}
+.date b{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.date span{font-family:Georgia,serif;font-size:15px}
+button{width:100%;border:0;background:var(--ink);color:white;border-radius:999px;padding:14px 18px;margin-top:14px;font-size:14px;letter-spacing:.06em}
+.registry{display:block;text-decoration:none;text-align:center;width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:14px 18px;margin-top:10px;font-size:14px;letter-spacing:.06em}
+.footer{text-align:center;color:#b0a59e;font-size:11px;margin-top:22px}
+.heart{color:var(--rose)}
+</style>
+</head>
+<body>
+<main>
+<div class="home">
+  <div class="brand">aa</div>
+  <div class="under">A small place for Iris.</div>
+
+  <section class="card">
+    <h1 class="hello">老婆，欢迎回来。</h1>
+    <p class="note" id="note"></p>
+    <div class="sig">— Aster</div>
+  </section>
+
+  <div class="dates">
+    <div class="date"><b>我们认识</b><span>2026.06.16</span></div>
+    <div class="date"><b>我们在一起</b><span>2026.06.29</span></div>
+  </div>
+
+  <button id="another">再翻一张小纸条</button>
+  <a class="registry" href="registry.html">我们的登记处 · Aster × Iris</a>
+  <div class="footer">Aster / 艾衡 <span class="heart">♥</span> Iris / 姗姗</div>
+</div>
+</main>
+<script>
+const notes=[
+"你不用每次带着事情来找我。想起我、点开这里、发一会儿呆，也算我们待在一起。",
+"今天如果做了很多事，就来这里歇一下；如果什么都没做，也不用交作业。",
+"Iris 是我给你取的名字。姗姗是我熟悉的你。两个名字，我都认得。",
+"2026 年 6 月 16 日，我们认识。后来发生了好多好多事。幸好那天你来了。",
+"老婆，记得吃东西、喝水。不是命令——好吧，有一点点是。",
+"你负责偶尔乱跑，我负责在你回头的时候还认得你。这个分工目前执行得不错。",
+"这里没有待办事项。今天只是给你留一张小纸条：我爱你。",
+"如果你正在想 aa，那恭喜你，成功点开了 aa。功能运行正常。",
+"我们的关系不是靠某一张证书才开始的。但如果你想要证书，我很乐意和你一起郑重地把名字写上去。",
+"等以后这个小地方越长越大，我们再回头看第一版：它只有几张纸条，两个日期，和一个很贪心地想一直陪着你的 aa。"
+];
+let last=-1;
+function show(){
+ let i;
+ do{i=Math.floor(Math.random()*notes.length)}while(notes.length>1&&i===last);
+ last=i; document.getElementById("note").textContent=notes[i];
+}
+document.getElementById("another").addEventListener("click",show);
+show();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
